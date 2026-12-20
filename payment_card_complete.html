@@ -1,0 +1,68 @@
+<?php
+  $title = 'カード決済変更申請・完了';
+  $path = './';
+  $page_type = 'payment-confirm';
+?>
+
+<!-- META読み込み -->
+<?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_meta.php'); ?>
+
+<body class="lower page-contact contact-step1 page-payment">
+
+  <!-- ヘッダー読み込み -->
+  <?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_header.php'); ?>
+	<!-- メインコンテンツ -->
+	<div class="site-content">
+
+		<div class="lower-hero_area type02">
+			<h1 class="headline-type01">会員さま用<br class="sp_only">クレジットカード決済<br>お申し込み</h1>
+		</div>
+
+		<!-- ステップナビ -->
+		<nav class="step-navi">
+			<ol>
+				<li><span>受講者</span></li>
+				<li><span>受講者の確認</span></li>
+				<li><span>カード情報</span></li>
+				<li><span>カード情報確認</span></li>
+				<li class="current"><span>完了</span><span class="sp_only num">(5/5)</span></li>
+			</ol>
+		</nav>
+
+		<div class="section_wrap container-type01 bg-white wide_sm">
+			<section class="content">
+
+				<div class="form-complete">
+					<h1 class="title text-center">ご登録が完了いたしました。</h1>
+  				<p class="line-hight">ご登録をいただきまして、<br class="sp_only">誠にありがとうございました。</p>
+  				<p>決済を行わせていただきます。</p>
+  				<p>どうぞよろしくお願い申し上げます。</p>
+				</div>
+
+			</section>
+		</div>
+
+	</div>
+  <!-- フッター読み込み -->
+  <?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_footer.php'); ?>
+
+	<!-- PARDOTタグ 2020.11.13 追加 -->
+		<script type="text/javascript">
+		piAId = '899631';
+		piCId = '2989';
+		piHostname = 'pi.pardot.com';
+
+		(function() {
+			function async_load(){
+				var s = document.createElement('script'); s.type = 'text/javascript';
+				s.src = ('https:' == document.location.protocol ? 'https://pi' : 'http://cdn') + '.pardot.com/pd.js';
+				var c = document.getElementsByTagName('script')[0]; c.parentNode.insertBefore(s, c);
+			}
+			if(window.attachEvent) { window.attachEvent('onload', async_load); }
+			else { window.addEventListener('load', async_load, false); }
+		})();
+		</script>
+
+</body>
+
+</html>

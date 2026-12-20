@@ -1,0 +1,42 @@
+<?php 
+  $title = 'カード決済変更申請';
+  $path = './';
+?>
+
+<!-- META読み込み -->
+<?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_meta.php'); ?>
+
+<!--Require Stylesheet-->
+<link href="/css_folder/validationEngine.jquery.css" rel="stylesheet" type="text/css" /><!-- 追加 -->
+<script src="/js/postcode/ajaxzip2_test.js" charset="utf-8" type="text/javascript"></script>
+
+<body class="lower page-contact contact-step1 page-payment">
+
+  <!-- ヘッダー読み込み -->
+  <?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_header.php'); ?>
+
+  <!-- メインコンテンツ -->
+  <div class="site-content">
+
+    <div class="lower-hero_area type02">
+			<h1 class="headline-type01">会員さま用<br class="sp_only">クレジットカード決済<br>お申し込み<br class="sp_only">（毎月払い）</h1>
+		</div>
+
+    <div class="section_wrap pd_none">
+      <section class="content width_small">
+        <div class="layout-type02">
+          <div class="inner">
+            <p><?php echo hs($PCSESSION->Get('PaymentRegistErrorMessage')); ?></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- フッター読み込み -->
+  <?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_footer.php'); ?>
+
+</body>
+
+</html>

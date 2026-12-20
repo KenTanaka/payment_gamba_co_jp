@@ -1,0 +1,272 @@
+<?php 
+  $title = 'クレジットカード決済お申し込み';
+  $path = './';
+  $page_type = 'payment-register';
+?>
+
+<!-- META読み込み -->
+<?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_meta.php'); ?>
+
+<meta name="format-detection" content="telephone=no">
+
+<!--Require Stylesheet-->
+<link href="./css_folder/validationEngine.jquery.css" rel="stylesheet" type="text/css" /><!-- 追加 -->
+
+<body class="lower page-contact contact-step1 page-payment">
+
+  <!-- ヘッダー読み込み -->
+  <?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_header.php'); ?>
+
+  <style>
+    @media screen and (max-width: 768px) {
+      .page-contact .btn_wrap .btn-more {
+        margin-right: auto !important;
+        margin-left: auto !important;
+      }
+    }
+  </style>
+  
+  <!-- メインコンテンツ -->
+  <div class="site-content">
+
+    <div class="lower-hero_area type02">
+			<h1 class="headline-type01">会員さま用<br class="sp_only">クレジットカード決済<br>お申し込み<br class="sp_only">（毎月払い）</h1>
+		</div>
+
+    <!-- ステップナビ -->
+		<nav class="step-navi">
+			<ol>
+				<li class="current"><span>受講者</span><span class="sp_only num">(1/5)</span></li>
+				<li><span>受講者の確認</span><span class="sp_only num">(2/5)</span></li>
+				<li><span>カード情報</span><span class="sp_only num">(3/5)</span></li>
+				<li><span>カード情報確認</span><span class="sp_only num">(4/5)</span></li>
+				<li><span>完了</span><span class="sp_only num">(5/5)</span></li>
+			</ol>
+		</nav>
+
+    <div class="section_wrap pd_top_none">
+
+      <section class="content page-width">
+        <div class="layout-type02">
+          <div class="inner cms_message">
+            <?php echo $aryCmsPart['text01']; ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- <section class="content page-width">
+        <div class="layout-type02">
+          <div class="inner">
+            <dl class="cms_text_wrap">
+              <dt>会員番号</dt>
+              <dd>
+                ダミーテキスト。ここは御社更新部分です。<br>
+                ご登録には必要です。お手元にご用意ください。誤りがあると決済いたしかねますのでご注意ください。
+              </dd>
+            </dl>
+            <dl class="cms_text_wrap">
+              <dt>決済日</dt>
+              <dd>
+                ダミーテキスト。ここは御社更新部分です。<br>
+                毎月28日です。お休みの場合は翌営業日です。
+              </dd>
+            </dl>
+            <dl class="cms_text_wrap">
+              <dt>決済開始</dt>
+              <dd>
+                <p>
+                  ダミーテキスト。ここは御社更新部分です。<br>
+                  ご退会期日までにご登録をいただきますと、翌月号から決済開始いたします。
+                </p>
+                <p class="note small">お振込み用紙を同封でお届け分は、お支払い期日までにお振込み用紙にてご入金をお願いいたします。</p>
+              </dd>
+            </dl>
+            <dl class="cms_text_wrap">
+              <dt>毎月払いのみ</dt>
+              <dd>
+                ダミーテキスト。ここは御社更新部分です。<br>
+                毎月払いのみです。1年払いは、お振込み用紙にてコンビニ・郵便局から決済いただきます。
+              </dd>
+            </dl>
+            <dl class="cms_text_wrap">
+              <dt>手数料</dt>
+              <dd>
+                ダミーテキスト。ここは御社更新部分です。<br>
+                手数料は無料です。
+              </dd>
+            </dl>
+            <dl class="cms_text_wrap">
+              <dt>変更・有効期限の更新</dt>
+              <dd>
+                ダミーテキスト。ここは御社更新部分です。<br>
+                クレジットカードの変更・有効期限の更新をされる際は、再度こちらのフォームにて改めてご登録をお願いいたします。
+              </dd>
+            </dl>
+            <dl class="cms_text_wrap">
+              <dt>ご登録人数</dt>
+              <dd>
+                ダミーテキスト。ここは御社更新部分です。<br>
+                ご兄弟の場合は3人まで可能です。4人以上の場合2回に分けてご登録ください。
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section> -->
+
+      <hr class="solid-grn">
+
+      <form method="post" action="payment_confirm.html" id="frmMain">
+        <?php for($i = 0; $i < 3; $i++):?>
+        <section class="content page-width wide payment-wrap jsChildBlock section-multiple" childno="<?php echo $i+1; ?>">
+          <?php if ($i != 0) :?>
+          <span class="text point">お申し込みが<?php echo $i; ?>人の場合は、<br class="sp_only">「入力内容の確認」をクリックし、<br>「受講者の確認」へお進みください。</span>
+          <button id="jsFormSubmitBtn<?php echo $i; ?>" class="btn btn-round mid mid center green text-bold next payment-btn">入力内容の確認</button>
+          <?php endif;?>
+          <h2 class="section-title">
+            <span>
+              <?php echo $i+1; ?>人目のお子さま
+            <span>
+          </h2>
+          <div class="table contact_table payment_table">
+            <dl id="kana" class="tr reset_style">
+              <dt class="th">お子さまのお名前(漢字)
+                <?php if ($i == 0) :?>
+                <span class="attention">*</span>
+                <?php endif;?>
+              </dt>
+              <dd class="td">
+                <div class="col2 sp_col1">
+                  <label>
+                    <span class="headline">姓</span>
+                    <div class="input_wrap">
+                      <?php if ($i != 0) :?>
+                      <input data-validation-engine="validate[condRequired[member_id_<?=$i?>],maxSize[32]]"
+                        maxLength="32" value="<?php echo hs($aryInputData[$i]['family_name']); ?>"
+                        name="val[<?=$i?>][family_name]" type="text" id="family_name_<?=$i?>">
+                      <?php else : ?>
+                      <input data-validation-engine="validate[required,maxSize[32]]" maxLength="32"
+                        value="<?php echo hs($aryInputData[$i]['family_name']); ?>" name="val[<?=$i?>][family_name]"
+                        type="text" id="family_name_<?=$i?>">
+                      <?php endif;?>
+                      <span class="jsErrorMark" alt=""></span>
+                    </div>
+                  </label>
+                  <label>
+                    <span class="headline">名</span>
+                    <div class="input_wrap">
+                      <?php if ($i != 0) :?>
+                      <input data-validation-engine="validate[condRequired[family_name_<?=$i?>],maxSize[32]]"
+                        maxLength="32" value="<?php echo hs($aryInputData[$i]['first_name']); ?>"
+                        name="val[<?=$i?>][first_name]" type="text" id="first_name_<?=$i?>">
+                      <?php else : ?>
+                      <input data-validation-engine="validate[required,maxSize[32]]" maxLength="32"
+                        value="<?php echo hs($aryInputData[$i]['first_name']); ?>" name="val[<?=$i?>][first_name]"
+                        type="text" id="first_name_<?=$i?>">
+                      <?php endif;?>
+                      <span class="jsErrorMark" alt=""></span>
+                    </div>
+                  </label>
+                </div>
+              </dd>
+            </dl>
+            <dl id="kana" class="tr reset_style">
+              <dt class="th">会員番号
+                <?php if ($i == 0) :?>
+                <span class="attention">*</span>
+                <?php endif;?>
+              </dt>
+              <dd class="td">
+                <div class="input_wrap">
+                  <?php if ($i != 0) :?>
+                  <input data-validation-engine="validate[condRequired[first_name_<?=$i?>],custom[accountNumber]]"
+                    maxlength="10" value="<?php echo hs($aryInputData[$i]['member_id']); ?>"
+                    name="val[<?=$i?>][member_id]" type="text" id="member_id_<?=$i?>" />
+                  <?php else : ?>
+                  <input data-validation-engine="validate[required,custom[accountNumber]]" maxlength="10"
+                    value="<?php echo hs($aryInputData[$i]['member_id']); ?>" name="val[<?=$i?>][member_id]" type="text"
+                    id="member_id_<?=$i?>" />
+                  <?php endif;?>
+                  <span class="jsErrorMark" alt=""></span>
+                  <p class="num">例) A00-0000、00-0000000<br>※会員番号はお届けしている教材の宛名に記載しております。</p>
+              </dd>
+            </dl>
+            <?php if ($i == 0) :?>
+            <dl id="phone" class="tr reset_style">
+              <dt class="th">ご登録いただいているお電話番号<span class="attention">*</span></dt>
+              <dd class="td">
+                <div class="input_wrap">
+                  <input data-validation-engine="validate[required,maxSize[15],custom[phone]]" type="text"
+                    value="<?php echo hs($aryInputData[$i]['phone']); ?>" name="val[<?=$i?>][phone]" maxlength="15"
+                    placeholder="例) 0724522501" />
+                  <span class="jsErrorMark" alt=""></span>
+                </div>
+                <!-- <p class="note">固定電話が無い場合は、携帯電話番号でも問題ございません。</p> -->
+              </dd>
+            </dl>
+            <dl id="email" class="tr reset_style">
+              <dt class="th">ご登録いただいているメールアドレス<span class="attention">*</span></dt>
+              <dd class="td">
+                <div class="input_wrap">
+                  <input id="equialsEmail" data-validation-engine="validate[required,maxSize[250],custom[email]]"
+                    type="text" value="<?php echo hs($aryInputData[$i]['email']); ?>" name="val[<?=$i?>][email]"
+                    maxlength="250" />
+                  <span class="jsErrorMark" alt=""></span>
+                </div>
+              </dd>
+            </dl>
+            <dl id="email" class="tr reset_style">
+              <dt class="th">ご登録いただいているメールアドレス(確認)<span class="attention">*</span></dt>
+              <dd class="td">
+                <div class="input_wrap">
+                  <input data-validation-engine="validate[required,maxSize[250],custom[email],equals[equialsEmail]]"
+                    type="text" value="" name="" maxlength="250" placeholder="確認の為、再度入力してください" />
+                  <span class="jsErrorMark" alt=""></span>
+                </div>
+              </dd>
+            </dl>
+            <?php endif;?>
+          </section>
+          <?php if ($i == 2) :?>
+          <span class="text point">お申し込みが<?php echo $i+1; ?>人の場合は、<br class="sp_only">「入力内容の確認」をクリックし、<br>「受講者の確認」へお進みください。</span>
+          <?php endif;?>
+        <?php endfor;?>
+      </form>
+
+      <button id="jsFormSubmitBtn" class="btn btn-round mid mid center green text-bold next">入力内容の確認</button>
+
+    </div>
+
+    <div class="section_wrap pd_top_none">
+      <section class="content page-width">
+        <div class="layout-type02">
+          <div class="inner cms_message">
+            <?php echo $aryCmsPart['text02']; ?>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+  <!-- フッター読み込み -->
+  <?php include ($_SERVER['DOCUMENT_ROOT'] .'/../../common/common-parts/payment_footer.php'); ?>
+
+  <!-- PARDOTタグ 2020.11.13 追加 -->
+	<script type="text/javascript">
+	piAId = '899631';
+	piCId = '2989';
+	piHostname = 'pi.pardot.com';
+
+	(function() {
+		function async_load(){
+			var s = document.createElement('script'); s.type = 'text/javascript';
+			s.src = ('https:' == document.location.protocol ? 'https://pi' : 'http://cdn') + '.pardot.com/pd.js';
+			var c = document.getElementsByTagName('script')[0]; c.parentNode.insertBefore(s, c);
+		}
+		if(window.attachEvent) { window.attachEvent('onload', async_load); }
+		else { window.addEventListener('load', async_load, false); }
+	})();
+	</script>
+
+</body>
+
+</html>

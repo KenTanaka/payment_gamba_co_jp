@@ -1,0 +1,40 @@
+<script>
+    window.onload = function () {
+        document.getElementById("frmMain").submit();
+        return false;
+    }
+</script>
+
+<html>
+<meta charset="utf-8"/>
+<body>
+    <?php
+        $shopId = $cardRegister['ShopID'];
+        $shopPass = $cardRegister['SitePassWord'];
+
+        $param = [
+            'configid' => 'maillink',
+            'member' => [
+                'MemberID' => $cardRegister['MemberID'],
+                'MemberName' => $cardRegister['MemberName'],
+                'Cardeditno' => $cardRegister['PaymentID'] ,
+                'RetUrl' => 'https://payment.gamba.co.jp/payment_card_complete.html',
+                'CancelUrl' => 'https://payment.gamba.co.jp/payment_register.html',
+            ],
+            'displaysetting' => [
+                'TemplateID' => 1,
+            ]
+        ];
+
+        $param_json = json_encode( $param, JSON_UNESCAPED_UNICODE );
+        $base64Encode = str_replace(array('+', '/'),array('-', '_'),base64_encode( $param_json ));
+        $hash = hash( 'sha256', $base64Encode . $shopPass );
+        $parameter = $base64Encode . '.' . $hash;
+        $url =  GMO_EDIT_URL . '/' . $parameter;
+    ?>
+
+    <form method="GET" action="<?php echo $url; ?>" id="frmMain">
+    </form>
+</body>
+
+</html>

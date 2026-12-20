@@ -1,0 +1,7 @@
+# サーバ設定ファイル（環境依存）
+.htaccess
+.htpasswd
+.user.ini
+.env
+.env.*
+!.env.example
